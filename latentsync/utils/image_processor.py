@@ -19,11 +19,13 @@ from einops import rearrange
 import torch
 import numpy as np
 from typing import Union
+from pathlib import Path
 from .affine_transform import AlignRestore
 from .face_detector import FaceDetector
 
 
 def load_fixed_mask(resolution: int, mask_image_path="latentsync/utils/mask.png") -> torch.Tensor:
+    mask_image_path = Path(__file__).resolve().parent/ "../.." / mask_image_path
     mask_image = cv2.imread(mask_image_path)
     mask_image = cv2.cvtColor(mask_image, cv2.COLOR_BGR2RGB)
     mask_image = cv2.resize(mask_image, (resolution, resolution), interpolation=cv2.INTER_LANCZOS4) / 255.0

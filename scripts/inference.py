@@ -104,7 +104,7 @@ def main(config, args):
     gfpgan = None
     face_helper = None
     face_upsampler = None
-    if not args.disable_codeformer:
+    if args.enable_codeformer:
         if args.face_restore == "gfpgan":
             from gfpgan import GFPGANer
             # ------------------------ set up GFPGAN restorer ------------------------
@@ -271,7 +271,7 @@ if __name__ == "__main__":
     parser.add_argument('--fps', dest='fps', type=int, default=25)
     parser.add_argument('--exp', dest='exp', type=int, default=1)
     parser.add_argument('--multi', dest='multi', type=int, default=2)
-    parser.add_argument('--disable_codeformer', dest='disable_codeformer', action='store_true', help='禁用面部增强')
+    parser.add_argument('--enable_codeformer', dest='enable_codeformer', action='store_true', help='启用面部增强')
     parser.add_argument('--face_restore', type=str, default='codeformer', 
             help='Face detector. Optional: codeformer, gfpgan.Default: codeformer')
  
